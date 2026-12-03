@@ -5,18 +5,19 @@ Zgłoszenia trafiają do **Arkusza Google** (każde w osobnym wierszu), a firma 
 
 ## Uruchomienie lokalne
 
-Wymagany Node.js 22.18 lub nowszy (zalecana aktualna wersja LTS).
+Wymagany Node.js 22.18 lub nowszy (zalecana aktualna wersja LTS) oraz [pnpm](https://pnpm.io/installation) w wersji 12.
+Projekt używa wyłącznie pnpm – nie uruchamiaj `npm install`.
 
 ```bash
-npm install
+pnpm install
 cp .env.example .env   # tylko jeśli nie masz jeszcze pliku .env
-npm run dev
+pnpm dev
 ```
 
 Strona działa pod adresem http://localhost:3000.
 Dopóki w `.env` nie ma `NUXT_GOOGLE_SCRIPT_URL`, zgłoszenia wysłane lokalnie trafiają tylko do konsoli (terminala).
 
-Testy walidacji formularza: `npm test`.
+Testy walidacji formularza: `pnpm test`.
 
 ## Co trzeba uzupełnić
 
@@ -46,7 +47,7 @@ Najlepiej na firmowym koncie Google (Google Workspace). Arkusza nie udostępniaj
 7. Kliknij **Wdróż** i zezwól na dostęp. Jeśli Google pokaże ostrzeżenie „Google nie zweryfikował tej aplikacji”,
    wybierz **Zaawansowane → Przejdź do projektu** – to Twój własny skrypt.
 8. Skopiuj **URL aplikacji internetowej** (kończy się na `/exec`) i wklej go w `.env` jako `NUXT_GOOGLE_SCRIPT_URL`.
-9. Uruchom ponownie `npm run dev` i wyślij testowe zgłoszenie. W arkuszu pojawi się zakładka **Zgłoszenia**
+9. Uruchom ponownie `pnpm dev` i wyślij testowe zgłoszenie. W arkuszu pojawi się zakładka **Zgłoszenia**
    (z kolumną **Status** do oznaczania: Nowe / Potwierdzone / Zrealizowane / Anulowane), a na skrzynkę przyjdzie e-mail.
    Na wiadomość można od razu odpowiedzieć – odpowiedź trafi do klienta.
 
@@ -59,10 +60,10 @@ Po przekroczeniu limitu zgłoszenie i tak zapisze się w arkuszu, nie przyjdzie 
 ## Publikacja strony
 
 Formularz ma część serwerową, więc strona potrzebuje hostingu z Node.js (albo platformy obsługiwanej przez Nuxt,
-np. Netlify, Cloudflare – patrz https://nuxt.com/deploy). Sam hosting plików statycznych (`npm run generate`) nie wystarczy.
+np. Netlify, Cloudflare – patrz https://nuxt.com/deploy). Sam hosting plików statycznych (`pnpm generate`) nie wystarczy.
 
 ```bash
-npm run build
+pnpm build
 node .output/server/index.mjs
 ```
 
@@ -88,3 +89,13 @@ ale nic nie trafia do arkusza. Jeśli spam mimo to się pojawi, można dodać da
 | `server/utils/zapiszZgloszenie.ts` | wysyłka do Arkusza Google |
 | `google-apps-script/Kod.gs` | skrypt do wklejenia w arkuszu |
 | `app/assets/main.css` | kolory i wygląd |
+
+## Aktualizacja paczek
+
+```bash
+pnpm update --latest
+```
+
+pnpm domyślnie nie instaluje wersji opublikowanych w ciągu ostatnich 24 godzin (ochrona przed zainfekowanymi wydaniami),
+więc najnowsze wydanie może pojawić się dopiero następnego dnia. Paczki, które mogą uruchamiać skrypty instalacyjne,
+są wymienione w `pnpm-workspace.yaml` (`allowBuilds`).
