@@ -8,7 +8,7 @@ import type { BledyZgloszenia, Zgloszenie } from '#shared/zgloszenie'
 const { firma } = useAppConfig()
 
 const pusty = (): Zgloszenie => ({
-  imieNazwisko: '', telefon: '', miejscowosc: '', zgodaRodo: false,
+  imieNazwisko: '', telefon: '', zgodaRodo: false,
   rodzaj: '', objetosc: '',
   kodPocztowy: '', adres: '', miejsce: '', termin: '', pora: PORY[0], czasWynajmu: '', email: '',
   typKlienta: TYPY_KLIENTA[0], nazwaFirmy: '', nip: '', bdo: '', opis: '',
@@ -136,22 +136,17 @@ async function wyslij() {
 
     <fieldset>
       <legend>Kontakt</legend>
-      <p class="podpowiedz">Wystarczą te trzy pola – resztę ustalimy przez telefon.</p>
-      <div class="pole">
-        <label for="imieNazwisko">Imię <span aria-hidden="true">*</span></label>
-        <input v-model="form.imieNazwisko" v-bind="pole('imieNazwisko')" type="text" autocomplete="given-name" required maxlength="100" enterkeyhint="next">
-        <p v-if="blad('imieNazwisko')" id="imieNazwisko-blad" class="blad">{{ blad('imieNazwisko') }}</p>
-      </div>
+      <p class="podpowiedz">Wystarczą imię i telefon – resztę ustalimy przez telefon.</p>
       <div class="siatka">
         <div class="pole">
-          <label for="telefon">Telefon <span aria-hidden="true">*</span></label>
-          <input v-model="form.telefon" v-bind="pole('telefon')" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="np. 600 123 456" enterkeyhint="next">
-          <p v-if="blad('telefon')" id="telefon-blad" class="blad">{{ blad('telefon') }}</p>
+          <label for="imieNazwisko">Imię <span aria-hidden="true">*</span></label>
+          <input v-model="form.imieNazwisko" v-bind="pole('imieNazwisko')" type="text" autocomplete="given-name" required maxlength="100" enterkeyhint="next">
+          <p v-if="blad('imieNazwisko')" id="imieNazwisko-blad" class="blad">{{ blad('imieNazwisko') }}</p>
         </div>
         <div class="pole">
-          <label for="miejscowosc">Miejscowość <span aria-hidden="true">*</span></label>
-          <input v-model="form.miejscowosc" v-bind="pole('miejscowosc')" type="text" autocomplete="address-level2" required maxlength="100" placeholder="np. Szczecin" enterkeyhint="done">
-          <p v-if="blad('miejscowosc')" id="miejscowosc-blad" class="blad">{{ blad('miejscowosc') }}</p>
+          <label for="telefon">Telefon <span aria-hidden="true">*</span></label>
+          <input v-model="form.telefon" v-bind="pole('telefon')" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="np. 600 123 456" enterkeyhint="done">
+          <p v-if="blad('telefon')" id="telefon-blad" class="blad">{{ blad('telefon') }}</p>
         </div>
       </div>
     </fieldset>

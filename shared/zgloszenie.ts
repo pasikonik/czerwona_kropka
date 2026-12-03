@@ -56,7 +56,6 @@ export interface Zgloszenie {
   // Wymagane: tylko to, bez czego nie oddzwonimy. Resztę klient może podać albo ustalimy przez telefon.
   imieNazwisko: string
   telefon: string
-  miejscowosc: string
   zgodaRodo: boolean
   // Opcjonalne – sprawdzane tylko, jeśli zostały wypełnione.
   rodzaj: string
@@ -98,7 +97,6 @@ export function walidujZgloszenie(wejscie: Partial<Record<keyof Zgloszenie, unkn
   const dane: Zgloszenie = {
     imieNazwisko: tekst(wejscie.imieNazwisko),
     telefon: tekst(wejscie.telefon),
-    miejscowosc: tekst(wejscie.miejscowosc),
     zgodaRodo: wejscie.zgodaRodo === true,
     rodzaj: tekst(wejscie.rodzaj),
     objetosc: tekst(wejscie.objetosc),
@@ -125,9 +123,6 @@ export function walidujZgloszenie(wejscie: Partial<Record<keyof Zgloszenie, unkn
   if (!dane.telefon) bledy.telefon = 'Podaj numer telefonu.'
   else if (!/^\+?\d{9,15}$/.test(dane.telefon.replace(/[\s()-]/g, '')))
     bledy.telefon = 'Podaj poprawny numer telefonu, np. 600 123 456.'
-
-  if (dane.miejscowosc.length < 2) bledy.miejscowosc = 'Podaj miejscowość.'
-  else if (dane.miejscowosc.length > 100) bledy.miejscowosc = 'Nazwa miejscowości może mieć najwyżej 100 znaków.'
 
   if (!dane.zgodaRodo) bledy.zgodaRodo = 'Zgoda na przetwarzanie danych jest wymagana, abyśmy mogli obsłużyć zgłoszenie.'
 

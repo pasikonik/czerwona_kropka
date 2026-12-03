@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { walidujZgloszenie, nipPoprawny, szacunekCeny, m3Kontenera, RODZAJE_GRUZU } from '../shared/zgloszenie.ts'
 
 const DZIS = '2026-12-03'
-const minimum = { imieNazwisko: 'Jan', telefon: '600 123 456', miejscowosc: 'Szczecin', zgodaRodo: true }
+const minimum = { imieNazwisko: 'Jan', telefon: '600 123 456', zgodaRodo: true }
 const pelne = {
   ...minimum,
   rodzaj: 'Gruz czysty (beton, cegła, ceramika, kamień)',
@@ -20,16 +20,16 @@ const pelne = {
 }
 const firma = { ...pelne, typKlienta: 'Firma', nazwaFirmy: 'Budex sp. z o.o.', nip: 'PL 123-456-32-18', bdo: '000123456' }
 
-test('wystarczą imię, telefon, miejscowość i zgoda RODO', () => {
+test('wystarczą imię, telefon i zgoda RODO', () => {
   const w = walidujZgloszenie(minimum, DZIS)
   assert.deepEqual(w.bledy, {})
   assert.equal(w.dane.pora, 'Dowolna pora') // domyślne wartości
   assert.equal(w.dane.typKlienta, 'Osoba prywatna')
 })
 
-test('puste zgłoszenie: błędy tylko przy czterech wymaganych polach', () => {
+test('puste zgłoszenie: błędy tylko przy trzech wymaganych polach', () => {
   const w = walidujZgloszenie({}, DZIS)
-  assert.deepEqual(Object.keys(w.bledy).sort(), ['imieNazwisko', 'miejscowosc', 'telefon', 'zgodaRodo'])
+  assert.deepEqual(Object.keys(w.bledy).sort(), ['imieNazwisko', 'telefon', 'zgodaRodo'])
 })
 
 test('pełne zgłoszenie przechodzi walidację', () => {

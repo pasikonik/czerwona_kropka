@@ -20,7 +20,6 @@ const POLA = [
   ['Rodzaj gruzu', 'rodzaj'],
   ['Szacowana cena', 'szacowanaCena'],
   ['Kod pocztowy', 'kodPocztowy'],
-  ['Miejscowość', 'miejscowosc'],
   ['Ulica i numer', 'adres'],
   ['Miejsce postawienia', 'miejsce'],
   ['Imię i nazwisko', 'imieNazwisko'],
@@ -62,8 +61,8 @@ function doPost(e) {
     const wiadomosc = {
       to: EMAIL_POWIADOMIEN || Session.getEffectiveUser().getEmail(),
       name: 'Formularz zgłoszeń',
-      subject: 'Zamówienie kontenera: ' + z.imieNazwisko + ', tel. ' + z.telefon + ' – '
-        + [z.miejscowosc, z.objetosc, z.termin].filter(Boolean).join(', '),
+      subject: 'Zamówienie kontenera: '
+        + [z.imieNazwisko, 'tel. ' + z.telefon, z.adres, z.objetosc, z.termin].filter(Boolean).join(', '),
       body: ['Nowe zamówienie kontenera ze strony.', '']
         .concat(POLA.filter((p) => z[p[1]]).map((p) => p[0] + ': ' + z[p[1]]), [
           '',

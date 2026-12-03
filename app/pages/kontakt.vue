@@ -36,7 +36,7 @@ useSeoMeta({
       <aside class="karta cta">
         <h2>Zamów kontener na gruz</h2>
         <p>
-          Najszybciej przez formularz – wystarczy imię, telefon i miejscowość. Oddzwonimy z terminem i ceną.
+          Najszybciej przez formularz – wystarczy imię i telefon. Oddzwonimy z terminem i ceną.
         </p>
         <NuxtLink to="/#formularz" class="przycisk">Przejdź do formularza</NuxtLink>
       </aside>
