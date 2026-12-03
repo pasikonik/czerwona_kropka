@@ -1,0 +1,68 @@
+:root {
+  --tekst: #1d2430;
+  --tekst-jasny: #556070;
+  --tlo: #f4f5f7;
+  --karta: #fff;
+  --ramka: #c9ced6;
+  --akcent: #c8102e;
+  --akcent-ciemny: #9e0c24;
+  --ciemny: #1d2430;
+  --blad: #b42318;
+  --blad-tlo: #fef3f2;
+  --sukces: #067647;
+  --sukces-tlo: #ecfdf3;
+  --promien: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--tekst);
+  background: var(--tlo);
+}
+
+#__nuxt { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+
+a { color: var(--akcent-ciemny); }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); }
+h2 { font-size: clamp(1.35rem, 3.5vw, 1.75rem); }
+
+.kontener { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.sekcja { padding-block: 40px; }
+
+:focus-visible { outline: 3px solid var(--akcent); outline-offset: 2px; }
+
+/* Nagłówek */
+.naglowek { background: var(--ciemny); color: #fff; }
+.naglowek__wnetrze { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; flex-wrap: wrap; }
+.logo { color: #fff; font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.menu { display: flex; align-items: center; gap: 16px; }
+.menu a:not(.przycisk) { color: #fff; text-decoration: none; padding: 8px 0; }
+.menu a:not(.przycisk):hover { text-decoration: underline; }
+
+/* Przyciski */
+.przycisk {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 12px 24px;
+  font: inherit; font-weight: 700; color: #fff; text-decoration: none;
+  background: var(--akcent); border: 0; border-radius: var(--promien); cursor: pointer;
+}
+.przycisk:hover { background: var(--akcent-ciemny); }
+.przycisk:disabled { opacity: .65; cursor: wait; }
+.przycisk--maly { min-height: 40px; padding: 8px 16px; }
+
+/* Stopka */
+.stopka { background: var(--ciemny); color: #d5dae1; padding: 24px 0; font-size: .95rem; }
+.stopka p { margin: 4px 0; }
+.stopka a { color: #fff; }
+
+.karta { background: var(--karta); border: 1px solid var(--ramka); border-radius: var(--promien); padding: 24px 16px; }
+@media (min-width: 640px) { .karta { padding: 32px; } }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
