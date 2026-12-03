@@ -18,6 +18,7 @@ const POLA = [
   ['Kontener', 'objetosc'],
   ['Czas wynajmu', 'czasWynajmu'],
   ['Rodzaj gruzu', 'rodzaj'],
+  ['Szacowana cena', 'szacowanaCena'],
   ['Kod pocztowy', 'kodPocztowy'],
   ['Miejscowość', 'miejscowosc'],
   ['Ulica i numer', 'adres'],

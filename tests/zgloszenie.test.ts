@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { walidujZgloszenie, nipPoprawny } from '../shared/zgloszenie.ts'
+import { walidujZgloszenie, nipPoprawny, szacunekCeny, m3Kontenera, RODZAJE_GRUZU } from '../shared/zgloszenie.ts'
 
 const DZIS = '2026-12-03'
 const poprawne = {
@@ -80,4 +80,21 @@ test('suma kontrolna NIP', () => {
   assert.equal(nipPoprawny('1234563218'), true)
   assert.equal(nipPoprawny('1234567890'), false)
   assert.equal(nipPoprawny('123456321'), false)
+})
+
+test('szacunek ceny: 200 zł/m³ dla gruzu czystego, cena podstawowa „od” dla reszty', () => {
+  const nbsp = (t: string) => t.replace(/\u00a0/g, ' ')
+  const czysty = szacunekCeny(RODZAJE_GRUZU[0], 'Kontener 5 m³')
+  assert.equal(czysty?.kwota, 1000)
+  assert.equal(czysty?.podstawowa, false)
+  assert.equal(nbsp(czysty!.tekst), 'ok. 1000 zł')
+
+  const zmieszany = szacunekCeny(RODZAJE_GRUZU[1], 'Kontener 10 m³')
+  assert.equal(zmieszany?.podstawowa, true)
+  assert.equal(nbsp(zmieszany!.tekst), 'od 2000 zł')
+
+  assert.equal(szacunekCeny(RODZAJE_GRUZU[0], 'Big-Bag (ok. 1 m³)')?.kwota, 200)
+  assert.equal(szacunekCeny(RODZAJE_GRUZU[0], 'Nie wiem – proszę o doradzenie'), null)
+  assert.equal(szacunekCeny('', 'Kontener 5 m³'), null)
+  assert.equal(m3Kontenera('Kontener 6,5 m³'), 6.5)
 })

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import {
   walidujZgloszenie, dzisiaj, RODZAJE_GRUZU, KONTENERY, CZASY_WYNAJMU, MIEJSCA, PAS_DROGOWY, PORY, TYPY_KLIENTA, FIRMA,
+  CENA_ZA_M3, szacunekCeny,
 } from '#shared/zgloszenie'
 import type { BledyZgloszenia, Zgloszenie } from '#shared/zgloszenie'
 
@@ -15,6 +16,7 @@ const pusty = (): Zgloszenie => ({
 })
 const form = reactive(pusty())
 const jestFirma = computed(() => form.typKlienta === FIRMA)
+const szacunek = computed(() => szacunekCeny(form.rodzaj, form.objetosc))
 const strona_www = ref('') // pułapka na boty – niewidoczne dla ludzi
 let start = 0
 onMounted(() => { start = Date.now() })
@@ -164,6 +166,27 @@ async function wyslij() {
           <option v-for="c in CZASY_WYNAJMU" :key="c">{{ c }}</option>
         </select>
         <p v-if="blad('czasWynajmu')" id="czasWynajmu-blad" class="blad">{{ blad('czasWynajmu') }}</p>
+      </div>
+
+      <div class="cena" aria-live="polite">
+        <template v-if="szacunek">
+          <p class="cena__kwota">Szacunkowa cena: <strong>{{ szacunek.tekst }}</strong></p>
+          <p class="podpowiedz">
+            <template v-if="szacunek.podstawowa">
+              To cena podstawowa ({{ CENA_ZA_M3 }} zł za m³). Gruz zmieszany i inne odpady mogą kosztować więcej –
+              dokładną cenę potwierdzimy przy kontakcie.
+            </template>
+            <template v-else>
+              {{ CENA_ZA_M3 }} zł za m³ gruzu czystego. Cena orientacyjna – ostateczną potwierdzimy przy kontakcie.
+            </template>
+          </p>
+        </template>
+        <p v-else-if="form.objetosc" class="podpowiedz">
+          Dobierzemy kontener i podamy cenę – orientacyjnie {{ CENA_ZA_M3 }} zł za m³ gruzu czystego.
+        </p>
+        <p v-else class="podpowiedz">
+          Wybierz rodzaj gruzu i wielkość kontenera, a zobaczysz szacunkową cenę ({{ CENA_ZA_M3 }} zł za m³ gruzu czystego).
+        </p>
       </div>
     </fieldset>
 
@@ -340,6 +363,11 @@ textarea { resize: vertical; }
 
 .wyslij { width: 100%; font-size: 1.1rem; }
 @media (min-width: 600px) { .wyslij { width: auto; justify-self: start; } }
+
+.cena { background: var(--tlo); border-left: 4px solid var(--akcent); border-radius: var(--promien); padding: 12px 16px; display: grid; gap: 4px; }
+.cena p { margin: 0; }
+.cena__kwota { font-size: 1.1rem; }
+.cena__kwota strong { font-size: 1.35rem; color: var(--akcent-ciemny); white-space: nowrap; }
 
 .sukces { background: var(--sukces-tlo); border: 1px solid var(--sukces); border-radius: var(--promien); padding: 20px; }
 .sukces h3 { color: var(--sukces); }

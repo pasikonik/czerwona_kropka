@@ -21,6 +21,26 @@ export const KONTENERY = [
   'Nie wiem – proszę o doradzenie',
 ] as const
 
+// Cena za 1 m³ gruzu czystego. Dla pozostałych rodzajów to cena podstawowa („od”) – dokładną firma potwierdza.
+export const CENA_ZA_M3 = 200
+
+// m³ odczytane z nazwy kontenera, np. 'Kontener 5 m³' → 5, 'Big-Bag (ok. 1 m³)' → 1; bez m³ (np. 'Nie wiem') → null.
+export function m3Kontenera(kontener: string) {
+  const m = kontener.match(/(\d+(?:[.,]\d+)?)\s*m³/)
+  return m ? Number(m[1].replace(',', '.')) : null
+}
+
+export const formatZl = (kwota: number) =>
+  new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN', maximumFractionDigits: 0 }).format(kwota)
+
+export function szacunekCeny(rodzaj: string, kontener: string) {
+  const m3 = m3Kontenera(kontener)
+  if (!rodzaj || m3 === null) return null
+  const kwota = Math.round(m3 * CENA_ZA_M3)
+  const podstawowa = rodzaj !== RODZAJE_GRUZU[0]
+  return { kwota, podstawowa, tekst: `${podstawowa ? 'od' : 'ok.'} ${formatZl(kwota)}` }
+}
+
 export const CZASY_WYNAJMU = ['1 dzień', '2–3 dni', '4–7 dni', 'ponad 7 dni'] as const
 
 // Kontener na drodze publicznej wymaga zezwolenia na zajęcie pasa drogowego.
