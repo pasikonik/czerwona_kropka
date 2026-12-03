@@ -33,7 +33,7 @@ const POLA = [
   ['Dojazd i uwagi', 'opis'],
 ];
 const NAGLOWKI = ['Data zgłoszenia', 'Status']
-  .concat(POLA.map((p) => p[0]), ['Zasady załadunku potwierdzone', 'Zgoda RODO']);
+  .concat(POLA.map((p) => p[0]), ['Zgoda RODO']);
 const STATUSY = ['Nowe', 'Potwierdzone', 'Zrealizowane', 'Anulowane'];
 
 function doPost(e) {
@@ -54,24 +54,25 @@ function doPost(e) {
   const takNie = (v) => (v === true ? 'Tak' : 'Nie');
   zakladka.appendRow([new Date(), STATUSY[0]].concat(
     POLA.map((p) => tekst(z[p[1]])),
-    [takNie(z.zgodaZakazy), takNie(z.zgodaRodo)],
+    [takNie(z.zgodaRodo)],
   ));
 
   // Zgłoszenie jest już zapisane – błąd wysyłki e-maila (np. wyczerpany dzienny limit) nie może go cofnąć.
   try {
-    MailApp.sendEmail({
+    const wiadomosc = {
       to: EMAIL_POWIADOMIEN || Session.getEffectiveUser().getEmail(),
-      replyTo: z.email,
       name: 'Formularz zgłoszeń',
-      subject: 'Kontener ' + z.termin + ': ' + z.miejscowosc + ', ' + z.objetosc + ' – ' + z.imieNazwisko,
+      subject: 'Zamówienie kontenera: ' + z.imieNazwisko + ', tel. ' + z.telefon + ' – '
+        + [z.miejscowosc, z.objetosc, z.termin].filter(Boolean).join(', '),
       body: ['Nowe zamówienie kontenera ze strony.', '']
         .concat(POLA.filter((p) => z[p[1]]).map((p) => p[0] + ': ' + z[p[1]]), [
           '',
           'Wszystkie zgłoszenia: ' + arkusz.getUrl(),
-          'Odpowiedz na tę wiadomość, aby napisać do klienta.',
-        ])
+        ], z.email ? ['Odpowiedz na tę wiadomość, aby napisać do klienta.'] : [])
         .join('\n'),
-    });
+    };
+    if (z.email) wiadomosc.replyTo = z.email; // e-mail klienta jest opcjonalny
+    MailApp.sendEmail(wiadomosc);
   } catch (err) {
     console.error('Nie udało się wysłać powiadomienia e-mail: ' + err);
   }

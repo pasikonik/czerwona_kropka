@@ -3,7 +3,7 @@ const { firma } = useAppConfig()
 
 useSeoMeta({
   title: 'Kontenery na gruz – zamówienie online',
-  description: `Kontenery na gruz i wywóz gruzu – ${firma.obszarDzialania}. Zamów online: podaj adres, datę podstawienia, rodzaj gruzu i wielkość kontenera – potwierdzimy termin i cenę.`,
+  description: `Kontenery na gruz i wywóz gruzu – ${firma.obszarDzialania}. Zamów online – zostaw numer telefonu, a oddzwonimy z terminem i ceną.`,
 })
 </script>
 
@@ -12,8 +12,7 @@ useSeoMeta({
     <div class="kontener">
       <h1>Kontenery na gruz – {{ firma.obszarDzialania }}</h1>
       <p class="baner__lead">
-        Zamów kontener online: podaj adres, datę podstawienia, rodzaj gruzu i wielkość kontenera.
-        Skontaktujemy się, żeby potwierdzić termin i cenę.
+        Zostaw imię i numer telefonu – oddzwonimy, dobierzemy kontener oraz potwierdzimy termin i cenę.
       </p>
       <p class="baner__akcje">
         <a href="#formularz" class="przycisk">Zamów kontener</a>
@@ -26,7 +25,7 @@ useSeoMeta({
     <h2 id="jak-to-dziala">Jak to działa</h2>
     <ol class="kroki">
       <li><strong>Wypełniasz zgłoszenie</strong> – także z telefonu, prosto z budowy.</li>
-      <li><strong>Kontaktujemy się</strong> – potwierdzamy termin i wycenę.</li>
+      <li><strong>Oddzwaniamy</strong> – ustalamy szczegóły, termin i cenę.</li>
       <li><strong>Podstawiamy kontener</strong> – a po załadunku odbieramy go razem z gruzem.</li>
     </ol>
     <p class="obszar">Obszar działania: {{ firma.obszarDzialania }}</p>

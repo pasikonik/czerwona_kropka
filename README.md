@@ -51,7 +51,7 @@ Najlepiej na firmowym koncie Google (Google Workspace). Arkusza nie udostępniaj
 8. Skopiuj **URL aplikacji internetowej** (kończy się na `/exec`) i wklej go w `.env` jako `NUXT_GOOGLE_SCRIPT_URL`.
 9. Uruchom ponownie `pnpm dev` i wyślij testowe zgłoszenie. W arkuszu pojawi się zakładka **Zgłoszenia**
    (z kolumną **Status** do oznaczania: Nowe / Potwierdzone / Zrealizowane / Anulowane), a na skrzynkę przyjdzie e-mail.
-   Na wiadomość można od razu odpowiedzieć – odpowiedź trafi do klienta.
+   Jeśli klient podał e-mail, na wiadomość można od razu odpowiedzieć – odpowiedź trafi do klienta.
 
 **Zmiana skryptu w przyszłości:** po edycji wybierz **Wdróż → Zarządzaj wdrożeniami → ołówek → Wersja: Nowa wersja → Wdróż**.
 Adres `/exec` się nie zmienia.

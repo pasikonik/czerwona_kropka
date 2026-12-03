@@ -36,8 +36,7 @@ useSeoMeta({
       <aside class="karta cta">
         <h2>Zamów kontener na gruz</h2>
         <p>
-          Najszybciej przyjmiemy zlecenie przez formularz – podaj adres, datę podstawienia, rodzaj gruzu
-          i wielkość kontenera, a skontaktujemy się z potwierdzeniem terminu i ceny.
+          Najszybciej przez formularz – wystarczy imię, telefon i miejscowość. Oddzwonimy z terminem i ceną.
         </p>
         <NuxtLink to="/#formularz" class="przycisk">Przejdź do formularza</NuxtLink>
       </aside>
