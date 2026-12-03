@@ -3,7 +3,7 @@ const { firma } = useAppConfig()
 
 useSeoMeta({
   title: 'Kontakt',
-  description: `Kontakt – wywóz gruzu. Telefon, e-mail, adres, godziny pracy. Obszar działania: ${firma.obszarDzialania}.`,
+  description: `Kontakt – kontenery na gruz, ${firma.obszarDzialania}. Telefon, e-mail, adres, godziny pracy.`,
 })
 </script>
 
@@ -14,7 +14,7 @@ useSeoMeta({
     <div class="uklad">
       <dl class="karta dane">
         <dt>Telefon</dt>
-        <dd><a :href="`tel:${firma.telefon.replace(/[^\d+]/g, '')}`">{{ firma.telefon }}</a></dd>
+        <dd><a :href="firma.telefonLink">{{ firma.telefon }}</a></dd>
 
         <dt>E-mail</dt>
         <dd><a :href="`mailto:${firma.email}`">{{ firma.email }}</a></dd>
@@ -34,10 +34,10 @@ useSeoMeta({
       </dl>
 
       <aside class="karta cta">
-        <h2>Zamów wywóz gruzu</h2>
+        <h2>Zamów kontener na gruz</h2>
         <p>
-          Najszybciej przyjmiemy zlecenie przez formularz zgłoszeniowy – podaj adres, termin, rodzaj i ilość gruzu,
-          a skontaktujemy się z potwierdzeniem terminu i ceny.
+          Najszybciej przyjmiemy zlecenie przez formularz – podaj adres, datę podstawienia, rodzaj gruzu
+          i wielkość kontenera, a skontaktujemy się z potwierdzeniem terminu i ceny.
         </p>
         <NuxtLink to="/#formularz" class="przycisk">Przejdź do formularza</NuxtLink>
       </aside>

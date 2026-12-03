@@ -2,21 +2,22 @@
 const { firma } = useAppConfig()
 
 useSeoMeta({
-  title: 'Wywóz gruzu – zgłoszenie online',
-  description: `Zgłoś wywóz gruzu online. ${firma.obszarDzialania}. Podaj adres, termin, rodzaj i ilość gruzu – skontaktujemy się z potwierdzeniem.`,
+  title: 'Kontenery na gruz – zamówienie online',
+  description: `Kontenery na gruz i wywóz gruzu – ${firma.obszarDzialania}. Zamów online: podaj adres, datę podstawienia, rodzaj gruzu i wielkość kontenera – potwierdzimy termin i cenę.`,
 })
 </script>
 
 <template>
   <section class="baner">
     <div class="kontener">
-      <h1>Wywóz gruzu – zgłoś zlecenie online</h1>
+      <h1>Kontenery na gruz – {{ firma.obszarDzialania }}</h1>
       <p class="baner__lead">
-        Podaj adres, termin oraz rodzaj i ilość gruzu. Skontaktujemy się, żeby potwierdzić termin i cenę.
+        Zamów kontener online: podaj adres, datę podstawienia, rodzaj gruzu i wielkość kontenera.
+        Skontaktujemy się, żeby potwierdzić termin i cenę.
       </p>
       <p class="baner__akcje">
-        <a href="#formularz" class="przycisk">Wypełnij zgłoszenie</a>
-        <span>lub zadzwoń: <a :href="`tel:${firma.telefon.replace(/[^\d+]/g, '')}`">{{ firma.telefon }}</a></span>
+        <a href="#formularz" class="przycisk">Zamów kontener</a>
+        <span>lub zadzwoń: <a :href="firma.telefonLink">{{ firma.telefon }}</a></span>
       </p>
     </div>
   </section>
@@ -26,14 +27,14 @@ useSeoMeta({
     <ol class="kroki">
       <li><strong>Wypełniasz zgłoszenie</strong> – także z telefonu, prosto z budowy.</li>
       <li><strong>Kontaktujemy się</strong> – potwierdzamy termin i wycenę.</li>
-      <li><strong>Odbieramy gruz</strong> – pod wskazanym adresem.</li>
+      <li><strong>Podstawiamy kontener</strong> – a po załadunku odbieramy go razem z gruzem.</li>
     </ol>
     <p class="obszar">Obszar działania: {{ firma.obszarDzialania }}</p>
   </section>
 
   <section id="formularz" class="sekcja kontener formularz-sekcja" aria-labelledby="formularz-tytul">
     <div class="karta">
-      <h2 id="formularz-tytul">Zgłoszenie wywozu gruzu</h2>
+      <h2 id="formularz-tytul">Zamówienie kontenera na gruz</h2>
       <p class="tekst-jasny">Pola oznaczone <span aria-hidden="true">*</span><span class="sr-only">gwiazdką</span> są wymagane.</p>
       <FormularzZgloszenia />
     </div>

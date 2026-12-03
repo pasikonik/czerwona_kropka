@@ -11,8 +11,28 @@ const SEKRET = 'WKLEJ_TUTAJ_SEKRET_Z_PLIKU_ENV';
 // Puste = konto Google, na którym działa skrypt.
 const EMAIL_POWIADOMIEN = '';
 
-const NAGLOWKI = ['Data zgłoszenia', 'Status', 'Imię i nazwisko', 'Telefon', 'E-mail', 'Adres odbioru',
-  'Preferowany termin', 'Rodzaj gruzu', 'Objętość', 'Opis / uwagi', 'Zgoda RODO'];
+// [nagłówek kolumny, pole zgłoszenia] – kolejność kolumn w arkuszu i w e-mailu.
+const POLA = [
+  ['Data podstawienia', 'termin'],
+  ['Pora', 'pora'],
+  ['Kontener', 'objetosc'],
+  ['Czas wynajmu', 'czasWynajmu'],
+  ['Rodzaj gruzu', 'rodzaj'],
+  ['Kod pocztowy', 'kodPocztowy'],
+  ['Miejscowość', 'miejscowosc'],
+  ['Ulica i numer', 'adres'],
+  ['Miejsce postawienia', 'miejsce'],
+  ['Imię i nazwisko', 'imieNazwisko'],
+  ['Telefon', 'telefon'],
+  ['E-mail', 'email'],
+  ['Typ klienta', 'typKlienta'],
+  ['Nazwa firmy', 'nazwaFirmy'],
+  ['NIP', 'nip'],
+  ['Nr BDO', 'bdo'],
+  ['Dojazd i uwagi', 'opis'],
+];
+const NAGLOWKI = ['Data zgłoszenia', 'Status']
+  .concat(POLA.map((p) => p[0]), ['Zasady załadunku potwierdzone', 'Zgoda RODO']);
 const STATUSY = ['Nowe', 'Potwierdzone', 'Zrealizowane', 'Anulowane'];
 
 function doPost(e) {
@@ -30,10 +50,11 @@ function doPost(e) {
   const zakladka = arkusz.getSheetByName('Zgłoszenia') || przygotujZakladke(arkusz);
   // Apostrof wymusza tekst: chroni numery typu +48 / 0048 i blokuje wstrzyknięcie formuł (=, +, -, @).
   const tekst = (v) => "'" + String(v == null ? '' : v);
-  zakladka.appendRow([
-    new Date(), STATUSY[0], tekst(z.imieNazwisko), tekst(z.telefon), tekst(z.email), tekst(z.adres),
-    tekst(z.termin), tekst(z.rodzaj), tekst(z.objetosc), tekst(z.opis), z.zgodaRodo === true ? 'Tak' : 'Nie',
-  ]);
+  const takNie = (v) => (v === true ? 'Tak' : 'Nie');
+  zakladka.appendRow([new Date(), STATUSY[0]].concat(
+    POLA.map((p) => tekst(z[p[1]])),
+    [takNie(z.zgodaZakazy), takNie(z.zgodaRodo)],
+  ));
 
   // Zgłoszenie jest już zapisane – błąd wysyłki e-maila (np. wyczerpany dzienny limit) nie może go cofnąć.
   try {
@@ -41,22 +62,14 @@ function doPost(e) {
       to: EMAIL_POWIADOMIEN || Session.getEffectiveUser().getEmail(),
       replyTo: z.email,
       name: 'Formularz zgłoszeń',
-      subject: 'Nowe zgłoszenie: ' + z.imieNazwisko + ', termin ' + z.termin,
-      body: [
-        'Nowe zgłoszenie wywozu gruzu ze strony.',
-        '',
-        'Imię i nazwisko: ' + z.imieNazwisko,
-        'Telefon: ' + z.telefon,
-        'E-mail: ' + z.email,
-        'Adres odbioru: ' + z.adres,
-        'Preferowany termin: ' + z.termin,
-        'Rodzaj gruzu: ' + z.rodzaj,
-        'Objętość: ' + z.objetosc,
-        'Opis / uwagi: ' + (z.opis || '—'),
-        '',
-        'Wszystkie zgłoszenia: ' + arkusz.getUrl(),
-        'Odpowiedz na tę wiadomość, aby napisać do klienta.',
-      ].join('\n'),
+      subject: 'Kontener ' + z.termin + ': ' + z.miejscowosc + ', ' + z.objetosc + ' – ' + z.imieNazwisko,
+      body: ['Nowe zamówienie kontenera ze strony.', '']
+        .concat(POLA.filter((p) => z[p[1]]).map((p) => p[0] + ': ' + z[p[1]]), [
+          '',
+          'Wszystkie zgłoszenia: ' + arkusz.getUrl(),
+          'Odpowiedz na tę wiadomość, aby napisać do klienta.',
+        ])
+        .join('\n'),
     });
   } catch (err) {
     console.error('Nie udało się wysłać powiadomienia e-mail: ' + err);

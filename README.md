@@ -21,13 +21,15 @@ Testy walidacji formularza: `pnpm test`.
 
 ## Co trzeba uzupełnić
 
-1. **Dane firmy** – plik `app/app.config.ts`: telefon, e-mail, adres, godziny pracy, obszar działania
+1. **Dane firmy** – plik `app/app.config.ts`: adres, godziny pracy, obszar działania
    i pełne dane administratora danych osobowych (nazwa z CEIDG/KRS, adres siedziby, NIP).
-   Wszystko w nawiasach kwadratowych `[...]` to miejsca do uzupełnienia.
+   Wszystko w nawiasach kwadratowych `[...]` to miejsca do uzupełnienia. Przy zmianie numeru telefonu
+   popraw też `telefonLink` (format `tel:+48` i same cyfry).
 2. **Klauzula RODO** – `app/components/FormularzZgloszenia.vue`, sekcja „Informacja o przetwarzaniu danych osobowych”.
    To szablon – warto dać go do sprawdzenia prawnikowi.
 3. **Arkusz Google i plik `.env`** – instrukcja poniżej.
-4. (opcjonalnie) Listy „Rodzaj gruzu” i „Szacowana objętość” – `shared/zgloszenie.ts`.
+4. **Listy wyboru** – `shared/zgloszenie.ts`: wielkości kontenerów (`KONTENERY` – wpisz te, którymi firma dysponuje),
+   rodzaje gruzu, czasy wynajmu i pory podstawienia. Lista odpadów niedozwolonych jest w `FormularzZgloszenia.vue`.
 
 ## Arkusz Google – konfiguracja (jednorazowo, ok. 30 minut)
 
@@ -53,6 +55,10 @@ Najlepiej na firmowym koncie Google (Google Workspace). Arkusza nie udostępniaj
 
 **Zmiana skryptu w przyszłości:** po edycji wybierz **Wdróż → Zarządzaj wdrożeniami → ołówek → Wersja: Nowa wersja → Wdróż**.
 Adres `/exec` się nie zmienia.
+
+**Nowe pola w formularzu:** kolumny arkusza są zdefiniowane w `POLA` w skrypcie. Nagłówki tworzą się tylko raz,
+przy pierwszym zgłoszeniu. Jeśli zmienisz kolumny, a zakładka **Zgłoszenia** już istnieje, wklej nowy skrypt,
+wdróż nową wersję i zmień nazwę starej zakładki (np. na „Zgłoszenia – stare”) – skrypt utworzy nową z aktualnymi nagłówkami.
 
 **Limity Google:** powiadomienia e-mail – 100 odbiorców dziennie na zwykłym koncie Gmail, 1500 w Google Workspace.
 Po przekroczeniu limitu zgłoszenie i tak zapisze się w arkuszu, nie przyjdzie tylko e-mail.
