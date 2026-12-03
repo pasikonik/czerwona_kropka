@@ -93,3 +93,10 @@ function przygotujZakladke(arkusz) {
 function odpowiedz(dane) {
   return ContentService.createTextOutput(JSON.stringify(dane)).setMimeType(ContentService.MimeType.JSON);
 }
+
+// Uruchom raz z edytora (wybierz „autoryzuj” → Uruchom), żeby nadać skryptowi uprawnienia do arkusza i e-maili.
+// Przy zgodzie zaznacz wszystkie uprawnienia – bez nich formularz dostanie błąd „Nie masz uprawnień”.
+function autoryzuj() {
+  console.log('Arkusz: ' + SpreadsheetApp.getActiveSpreadsheet().getName()
+    + ', pozostały dzienny limit e-maili: ' + MailApp.getRemainingDailyQuota());
+}

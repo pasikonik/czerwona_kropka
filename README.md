@@ -48,6 +48,9 @@ Najlepiej na firmowym koncie Google (Google Workspace). Arkusza nie udostępniaj
    - *Kto ma dostęp*: **Każdy**
 7. Kliknij **Wdróż** i zezwól na dostęp. Jeśli Google pokaże ostrzeżenie „Google nie zweryfikował tej aplikacji”,
    wybierz **Zaawansowane → Przejdź do projektu** – to Twój własny skrypt.
+   Następnie w edytorze wybierz z listy funkcję **`autoryzuj`** i kliknij **Uruchom**. Jeśli Google pokaże listę
+   uprawnień z polami do zaznaczenia, zaznacz **wszystkie** (arkusze i wysyłanie e-maili). W dzienniku wykonania
+   powinna pojawić się nazwa arkusza – wtedy uprawnienia są w porządku.
 8. Skopiuj **URL aplikacji internetowej** (kończy się na `/exec`) i wklej go w `.env` jako `NUXT_GOOGLE_SCRIPT_URL`.
 9. Uruchom ponownie `pnpm dev` i wyślij testowe zgłoszenie. W arkuszu pojawi się zakładka **Zgłoszenia**
    (z kolumną **Status** do oznaczania: Nowe / Potwierdzone / Zrealizowane / Anulowane), a na skrzynkę przyjdzie e-mail.
