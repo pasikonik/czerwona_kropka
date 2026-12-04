@@ -37,6 +37,8 @@ h2 { font-size: clamp(1.35rem, 3.5vw, 1.75rem); }
 .sekcja { padding-block: 40px; }
 
 :focus-visible { outline: 3px solid var(--akcent); outline-offset: 2px; }
+/* Na ciemnym tle czerwona obwódka ma za mały kontrast (ok. 1,75:1) */
+:is(.naglowek, .baner, .stopka) :focus-visible { outline-color: #fff; }
 
 /* Nagłówek */
 .naglowek { background: var(--ciemny); color: #fff; }

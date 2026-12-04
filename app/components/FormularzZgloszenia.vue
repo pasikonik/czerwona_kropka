@@ -27,6 +27,7 @@ const bledy = computed(() => walidujZgloszenie(form).bledy)
 const stan = ref<'formularz' | 'wysylanie' | 'sukces'>('formularz')
 const komunikat = ref('')
 const formEl = ref<HTMLFormElement>()
+const sukcesEl = ref<HTMLElement>()
 
 const blad = (pole: keyof Zgloszenie) =>
   probaWyslania.value || dotkniete.has(pole) ? bledy.value[pole] ?? bledySerwera.value[pole] : undefined
@@ -68,6 +69,9 @@ async function wyslij() {
     Object.assign(form, pusty())
     probaWyslania.value = false
     dotkniete.clear()
+    // Formularz znika razem z przyciskiem – przenosimy fokus (i widok) na podziękowanie.
+    await nextTick()
+    sukcesEl.value?.focus()
   } catch (e: any) {
     stan.value = 'formularz'
     bledySerwera.value = e?.data?.bledy ?? {}
@@ -80,15 +84,13 @@ async function wyslij() {
 </script>
 
 <template>
-  <div v-if="stan === 'sukces'" class="sukces" role="status" tabindex="-1">
+  <div v-if="stan === 'sukces'" ref="sukcesEl" class="sukces" role="status" tabindex="-1">
     <h3>Dziękujemy, zgłoszenie zostało wysłane!</h3>
     <p>Oddzwonimy, żeby ustalić szczegóły oraz potwierdzić termin podstawienia i cenę.</p>
     <button type="button" class="link" @click="stan = 'formularz'">Wyślij kolejne zgłoszenie</button>
   </div>
 
   <form v-else ref="formEl" novalidate class="formularz" @submit.prevent="wyslij">
-    <p v-if="komunikat" class="alert" role="alert">{{ komunikat }}</p>
-
     <fieldset>
       <legend>Co wywozimy?</legend>
       <div class="siatka">
@@ -295,6 +297,8 @@ async function wyslij() {
       </details>
     </div>
 
+    <!-- Przy przycisku, żeby błąd serwera był widoczny tam, gdzie klient właśnie kliknął -->
+    <p v-if="komunikat" class="alert" role="alert">{{ komunikat }}</p>
     <button type="submit" class="przycisk wyslij" :disabled="stan === 'wysylanie'">
       {{ stan === 'wysylanie' ? 'Wysyłanie…' : 'Wyślij zgłoszenie' }}
     </button>

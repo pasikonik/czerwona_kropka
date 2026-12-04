@@ -7,9 +7,15 @@ export default defineEventHandler(async (event) => {
     return { ok: false, komunikat: 'Nieprawidłowe dane formularza.' }
   }
 
-  // Antyspam: wypełnione ukryte pole albo wysyłka szybciej niż 3 s po otwarciu formularza = bot.
+  // Antyspam: wypełnione ukryte pole albo brak czasu wypełniania (wysyłka bez JavaScriptu) = bot.
   // Odpowiadamy „sukcesem”, żeby bot nie próbował dalej, ale niczego nie zapisujemy.
-  if (body.strona_www || !(Number(body.czas_ms) >= 3000)) return { ok: true }
+  const czasMs = Number(body.czas_ms)
+  if (body.strona_www || !Number.isFinite(czasMs)) return { ok: true }
+  // Za szybko może wysłać też człowiek z autouzupełnianiem – prosimy o ponowienie zamiast udawać sukces.
+  if (czasMs < 3000) {
+    setResponseStatus(event, 429)
+    return { ok: false, komunikat: 'Formularz został wysłany zbyt szybko. Kliknij „Wyślij zgłoszenie” jeszcze raz.' }
+  }
 
   const { dane, bledy, ok } = walidujZgloszenie(body)
   if (!ok) {
